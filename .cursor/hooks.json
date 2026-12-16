@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "hooks": {
+    "preToolUse": [
+      {
+        "command": "node -e 'require([process.env.CLAUDE_PROJECT_DIR,process.cwd()].filter(Boolean).map(d=>d+`/aire-workflow/hooks/check-docs.cjs`).find(require(`fs`).existsSync)||`./aire-workflow/hooks/check-docs.cjs`).hookCli()'",
+        "matcher": "^Write$",
+        "timeout": 30,
+        "failClosed": true
+      }
+    ],
+    "postToolUse": [
+      {
+        "command": "node -e 'require([process.env.CLAUDE_PROJECT_DIR,process.cwd()].filter(Boolean).map(d=>d+`/aire-workflow/hooks/check-docs.cjs`).find(require(`fs`).existsSync)||`./aire-workflow/hooks/check-docs.cjs`).hookCli()'",
+        "matcher": "^Write$",
+        "timeout": 30
+      }
+    ],
+    "stop": [
+      {
+        "command": "node -e 'require([process.env.CLAUDE_PROJECT_DIR,process.cwd()].filter(Boolean).map(d=>d+`/aire-workflow/hooks/check-docs.cjs`).find(require(`fs`).existsSync)||`./aire-workflow/hooks/check-docs.cjs`).hookCli()'",
+        "timeout": 30,
+        "loop_limit": 1
+      }
+    ],
+    "sessionStart": [
+      {
+        "command": "node -e 'require([process.env.CLAUDE_PROJECT_DIR,process.cwd()].filter(Boolean).map(d=>d+`/aire-workflow/hooks/check-docs.cjs`).find(require(`fs`).existsSync)||`./aire-workflow/hooks/check-docs.cjs`).hookCli()'",
+        "timeout": 30
+      }
+    ]
+  }
+}

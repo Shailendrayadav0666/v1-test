@@ -1,0 +1,25 @@
+# Dependencies & environments
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Secrets & local env
+.env
+.env.*
+
+# Build / OS
+dist/
+dist-ssr/
+*.local
+.DS_Store
+Thumbs.db
+
+# Editor
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
